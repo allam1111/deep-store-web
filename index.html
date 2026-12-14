@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ديب ستور | Deep Store - المتجر الرسمي</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;900&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Firebase SDKs (v9 Compat for direct browser execution) -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-analytics-compat.js"></script>
+</head>
+<body class="dark-gold-theme">
+
+    <!-- Intro Splash Overlay -->
+    <div id="intro-overlay">
+        <div class="intro-content">
+            <div class="intro-logo-wrapper">
+                <img src="logo/WhatsApp Image 2026-07-26 at 6.41.43 PM.jpeg" alt="ديب استور" class="intro-logo">
+            </div>
+            <h1 class="intro-title" id="intro-store-name">ديب ستور</h1>
+            <p class="intro-subtitle">DEEP STORE LUXURY FASHION</p>
+            <div class="intro-loader"></div>
+        </div>
+    </div>
+
+
+    <!-- Main Navigation Bar -->
+    <nav id="navbar" class="glass-nav">
+        <div class="nav-container">
+            <!-- Brand Logo & Name -->
+            <div class="nav-brand">
+                <img src="logo/WhatsApp Image 2026-07-26 at 6.41.43 PM.jpeg" alt="Logo" class="brand-logo" id="site-logo">
+                <div class="brand-text">
+                    <span class="brand-name" id="nav-brand-name">ديب ستور</span>
+                    <span class="brand-sub">DEEP STORE</span>
+                </div>
+            </div>
+
+            <!-- Central Nav Links -->
+            <div class="nav-links">
+                <a href="#hero" class="nav-link active">الرئيسية</a>
+                <a href="#products-section" class="nav-link" onclick="filterCategoryByNav('men')">الرجال</a>
+                <a href="#products-section" class="nav-link" onclick="filterCategoryByNav('women')">النساء</a>
+                <a href="#products-section" class="nav-link">أحدث المنتجات</a>
+                <a href="#products-section" class="nav-link">العروض</a>
+                <button class="nav-link btn-text-only" id="open-complaint-btn">تواصل معنا</button>
+            </div>
+
+            <!-- Nav Action Buttons (Search, Favorites, Cart, Account) -->
+            <div class="nav-actions">
+                <button class="icon-btn" id="search-toggle-btn" title="البحث"><i class="fas fa-search"></i></button>
+                <button class="icon-btn" id="fav-toggle-btn" title="المفضلة"><i class="far fa-heart"></i><span class="badge" id="fav-count">0</span></button>
+                <button class="icon-btn" id="cart-toggle-btn" title="السلة"><i class="fas fa-shopping-bag"></i><span class="badge" id="cart-count">0</span></button>
+                <button class="icon-btn" id="account-toggle-btn" title="الحساب"><i class="fas fa-user"></i></button>
+                <button class="icon-btn menu-hamburger" id="menu-toggle-btn" title="القائمة"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Overlay Bar -->
+    <div id="search-bar-overlay" class="search-overlay">
+        <div class="search-box">
+            <input type="text" id="site-search-input" placeholder="ابحث عن منتج، ملابس، أحذية...">
+            <button id="close-search-btn"><i class="fas fa-times"></i></button>
+        </div>
+    </div>
+
+    <!-- Side Navigation Menu Drawer -->
+    <div id="nav-menu-drawer" class="drawer drawer-left">
+        <div class="drawer-header">
+            <h3>قائمة المتجر</h3>
+            <button class="close-drawer-btn" id="close-menu-btn"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="drawer-content">
+            <ul class="menu-list">
+                <li><a href="#hero" class="menu-item"><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li><a href="#products-section" class="menu-item"><i class="fas fa-tshirt"></i> المنتجات</a></li>
+                <li><a href="#categories-section" class="menu-item"><i class="fas fa-th-large"></i> الفئات</a></li>
+                <li><button class="menu-item text-btn" id="drawer-complaint-btn"><i class="fas fa-comment-alt"></i> الشكاوى والتواصل</button></li>
+            </ul>
+            <div class="drawer-socials">
+                <p>تابعنا على منصات التواصل:</p>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/share/1BeVGnopec/" target="_blank" class="social-btn fb"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/eldeeb_st0re?igsh=MTh3dDBheWJ1MjNneg==" target="_blank" class="social-btn ig"><i class="fab fa-instagram"></i></a>
+                    <a href="#" target="_blank" class="social-btn tt" id="tiktok-link"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div id="cart-drawer" class="drawer drawer-left">
+        <div class="drawer-header">
+            <h3><i class="fas fa-shopping-bag gold-icon"></i> سلة المشتريات</h3>
+            <button class="close-drawer-btn" id="close-cart-btn"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="drawer-content" id="cart-items-container">
+            <!-- Cart items populated by JS -->
+        </div>
+        <div class="drawer-footer">
+            <div class="total-row">
+                <span>المجموع الكلي:</span>
+                <span class="total-price" id="cart-total-price">0 ج.م</span>
+            </div>
+            <button class="btn-primary-gold btn-full" id="open-checkout-btn">إتمام الطلب الشحن <i class="fas fa-arrow-left"></i></button>
+        </div>
+    </div>
+
+    <!-- Favorites Drawer -->
+    <div id="fav-drawer" class="drawer drawer-left">
+        <div class="drawer-header">
+            <h3><i class="fas fa-heart gold-icon"></i> المنتجات المفضلة</h3>
+            <button class="close-drawer-btn" id="close-fav-btn"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="drawer-content" id="fav-items-container">
+            <!-- Fav items populated by JS -->
+        </div>
+    </div>
+
+    <div id="drawer-backdrop" class="drawer-backdrop"></div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>إتمام أوردر الشراء</h2>
+                <button class="close-modal-btn" id="close-checkout-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="checkout-form" class="modal-body">
+                <div class="form-group">
+                    <label>الاسم بالكامل *</label>
+                    <input type="text" id="cust-name" required placeholder="أدخل اسمك الكريم">
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف للتواصل *</label>
+                    <input type="tel" id="cust-phone" required placeholder="01xxxxxxxxx">
+                </div>
+                <div class="form-group">
+                    <label>المحافظة (حساب مصاريف الشحن) *</label>
+                    <select id="cust-gov" required>
+                        <option value="">اختر المحافظة...</option>
+                        <!-- Dynamic Governorates Populated JS -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>العنوان بالتفصيل *</label>
+                    <textarea id="cust-address" required rows="2" placeholder="المدينة، الشارع، رقم العمارة/الشقة"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>ملاحظات إضافية</label>
+                    <input type="text" id="cust-notes" placeholder="أسئلة أو تعليمات للتوصيل">
+                </div>
+                
+                <div class="order-summary-box">
+                    <div class="summary-line"><span>سعر المنتجات:</span> <span id="summary-subtotal">0 ج.م</span></div>
+                    <div class="summary-line"><span>سعر الشحن:</span> <span id="summary-shipping">0 ج.م</span></div>
+                    <hr class="gold-hr">
+                    <div class="summary-line total"><span>الإجمالي النهائي:</span> <span id="summary-grandtotal">0 ج.م</span></div>
+                </div>
+
+                <button type="submit" class="btn-primary-gold btn-full btn-large">تأكيد إرسال الطلب الآن <i class="fas fa-check-circle"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Complaints & Customer Support Modal -->
+    <div id="complaint-modal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2><i class="fas fa-headset gold-icon"></i> تقديم شكوى أو استفسار</h2>
+                <button class="close-modal-btn" id="close-complaint-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="complaint-form" class="modal-body">
+                <div class="form-group">
+                    <label>الاسم *</label>
+                    <input type="text" id="comp-name" required placeholder="اسمك الكريم">
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف / الواتساب *</label>
+                    <input type="tel" id="comp-phone" required placeholder="رقم الموبايل للتواصل">
+                </div>
+                <div class="form-group">
+                    <label>البريد الإلكتروني (إن وجد)</label>
+                    <input type="email" id="comp-email" placeholder="example@domain.com">
+                </div>
+                <div class="form-group">
+                    <label>تفاصيل الشكوى أو الرسالة *</label>
+                    <textarea id="comp-message" required rows="4" placeholder="اكتب تفاصيل مشكلتك أو استفسارك هنا وسنقوم بالرد عليك فورا"></textarea>
+                </div>
+                <button type="submit" class="btn-primary-gold btn-full">إرسال الشكوى للأدارة <i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="admin-login-modal" class="modal-overlay">
+        <div class="modal-card login-card">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-lock gold-icon"></i> تسجيل دخول مدير المتجر</h2>
+                <button class="close-modal-btn" id="close-login-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="admin-login-form" class="modal-body">
+                <div class="form-group">
+                    <label>بريد الأدمن</label>
+                    <input type="email" id="login-email" required value="storedeeb2020@gmail.com" readonly>
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="login-password" required placeholder="أدخل كلمة المرور الخاصة بك">
+                </div>
+                <button type="submit" class="btn-primary-gold btn-full">دخول لوحة التحكم <i class="fas fa-sign-in-alt"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <header id="hero" class="hero-section">
+        <div class="hero-dark-overlay"></div>
+        <div class="hero-content" data-aos="fade-up">
+            <div class="hero-badge">DEEP STORE LUXURY</div>
+            <h1 class="hero-headline" id="hero-headline-text">ديب ستور - أناقة ورفاهية تتحدث عن نفسها</h1>
+            <p class="hero-subtext" id="hero-subtext-text">مجموعتنا الفاخرة لعام 2026 مصنوعة لأصحاب الذوق المتميز، اكتشف أحدث صيحات الموضة العالمية الآن.</p>
+            
+            <!-- Lowered Shop Now Button Positioned in lower portion of Hero -->
+            <div class="hero-action-bottom">
+                <a href="#products-section" class="btn-primary-gold btn-hero" id="hero-shop-btn">Shop Now | تسوق الآن <i class="fas fa-arrow-down"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- Categories Filter Section -->
+        <section id="categories-section" class="categories-section section-padding">
+            <div class="container">
+                <div class="section-title" data-aos="fade-up">
+                    <h2>فئات المنتجات</h2>
+                    <p>اختر الفئة للتصفح والفلترة السريعة</p>
+                </div>
+                <div class="categories-pill-bar" id="categories-buttons-container">
+                    <button class="cat-pill active" data-cat="all">كل المنتجات</button>
+                    <button class="cat-pill" data-cat="men">رجالي</button>
+                    <button class="cat-pill" data-cat="women">نسائي</button>
+                    <button class="cat-pill" data-cat="shoes">أحذية</button>
+                    <button class="cat-pill" data-cat="accessories">إكسسوارات</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section with Seamless Borderless Floating Cards -->
+        <section id="products-section" class="products-section section-padding">
+            <div class="container">
+                <div class="section-title" data-aos="fade-up">
+                    <h2>منتجات ديب ستور الحصرية</h2>
+                    <p>تصاميم عصرية خالية من الحدود والقيود</p>
+                </div>
+
+                <!-- Products Grid Container -->
+                <div class="borderless-product-grid" id="product-grid">
+                    <!-- Dynamic Product Cards Injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Media Banner Section -->
+        <section class="social-banner section-padding">
+            <div class="container text-center" data-aos="zoom-in">
+                <h2>انضم إلى عائلة ديب ستور على التواصل الاجتماعي</h2>
+                <p>تابع جديدنا اليومي والعروض الترويجية المباشرة عبر منصاتنا الرسمية</p>
+                <div class="social-buttons-flex">
+                    <a href="https://www.facebook.com/share/1BeVGnopec/" target="_blank" class="social-card-btn fb-btn">
+                        <i class="fab fa-facebook-f"></i> صفحتنا على فيسبوك
+                    </a>
+                    <a href="https://www.instagram.com/eldeeb_st0re?igsh=MTh3dDBheWJ1MjNneg==" target="_blank" class="social-card-btn ig-btn">
+                        <i class="fab fa-instagram"></i> حسابنا على انستجرام
+                    </a>
+                    <a href="#" target="_blank" class="social-card-btn tt-btn">
+                        <i class="fab fa-tiktok"></i> حسابنا على تيك توك
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FULL ADMIN DASHBOARD MODAL/VIEW -->
+    <div id="admin-dashboard-view" class="admin-dashboard-overlay hidden">
+        <div class="admin-dashboard-container">
+            <!-- Sidebar -->
+            <aside class="admin-sidebar">
+                <div class="admin-brand">
+                    <i class="fas fa-crown gold-icon"></i>
+                    <h2>لوحة التحكم الأدمن</h2>
+                    <span class="admin-email-tag">storedeeb2020@gmail.com</span>
+                </div>
+                <nav class="admin-nav">
+                    <button class="admin-tab-btn active" data-tab="tab-stats"><i class="fas fa-chart-line"></i> الإحصائيات والمبيعات</button>
+                    <button class="admin-tab-btn" data-tab="tab-products"><i class="fas fa-box-open"></i> إدارة المنتجات</button>
+                    <button class="admin-tab-btn" data-tab="tab-categories"><i class="fas fa-tags"></i> إدارة الفئات</button>
+                    <button class="admin-tab-btn" data-tab="tab-orders"><i class="fas fa-shopping-cart"></i> الطلبات والأوردرات</button>
+                    <button class="admin-tab-btn" data-tab="tab-shipping"><i class="fas fa-truck"></i> أسعار الشحن للمحافظات</button>
+                    <button class="admin-tab-btn" data-tab="tab-settings"><i class="fas fa-sliders-h"></i> إعدادات الموقع الكلية</button>
+                    <button class="admin-tab-btn" data-tab="tab-complaints"><i class="fas fa-envelope-open-text"></i> الشكاوى والتواصل</button>
+                    <button class="admin-tab-btn" data-tab="tab-errors"><i class="fas fa-exclamation-triangle"></i> الأخطاء والزوار</button>
+                </nav>
+                <div class="admin-sidebar-footer">
+                    <button class="btn-outline-gold btn-full" id="admin-logout-btn"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</button>
+                    <button class="btn-close-dashboard" id="close-admin-dashboard"><i class="fas fa-times"></i> العودة للموقع</button>
+                </div>
+            </aside>
+
+            <!-- Dashboard Content Area -->
+            <main class="admin-main">
+                <!-- TAB 1: STATISTICS & SALES -->
+                <div id="tab-stats" class="admin-tab-content active">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-chart-pie gold-icon"></i> تحليل المبيعات والإحصائيات الحية</h2>
+                    </div>
+                    <div class="stats-cards-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-money-bill-wave"></i></div>
+                            <div class="stat-info">
+                                <h3>إجمالي الإيرادات</h3>
+                                <p class="stat-num" id="stat-total-revenue">0 ج.م</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-shopping-bag"></i></div>
+                            <div class="stat-info">
+                                <h3>عدد الطلبات</h3>
+                                <p class="stat-num" id="stat-total-orders">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-tshirt"></i></div>
+                            <div class="stat-info">
+                                <h3>المنتجات المتوفرة</h3>
+                                <p class="stat-num" id="stat-total-products">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-user-clock"></i></div>
+                            <div class="stat-info">
+                                <h3>الزوار الآن التقديري</h3>
+                                <p class="stat-num" id="stat-live-visitors">1</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: PRODUCTS MANAGEMENT -->
+                <div id="tab-products" class="admin-tab-content">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-box gold-icon"></i> إدارة المنتجات (إضافة، تعديل، حذف)</h2>
+                        <button class="btn-primary-gold" id="btn-open-add-product"><i class="fas fa-plus"></i> إضافة منتج جديد</button>
+                    </div>
+
+                    <!-- Add/Edit Product Form Card -->
+                    <div id="product-form-card" class="admin-card hidden">
+                        <h3 id="product-form-title">إضافة منتج جديد</h3>
+                        <form id="admin-product-form">
+                            <input type="hidden" id="prod-id">
+                            <div class="form-row">
+                                <div class="form-group flex-1">
+                                    <label>اسم المنتج *</label>
+                                    <input type="text" id="prod-title" required placeholder="مثال: جاكيت جلدي فاخر">
+                                </div>
+                                <div class="form-group flex-1">
+                                    <label>الفئة *</label>
+                                    <select id="prod-category" required>
+                                        <!-- Dynamic categories -->
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group flex-1">
+                                    <label>السعر الأساسي (ج.م) *</label>
+                                    <input type="number" id="prod-price" required placeholder="1000">
+                                </div>
+                                <div class="form-group flex-1">
+                                    <label>السعر القاطوع/السابق (اختياري)</label>
+                                    <input type="number" id="prod-old-price" placeholder="1200">
+                                </div>
+                                <div class="form-group flex-1">
+                                    <label>الشارة (Badge)</label>
+                                    <select id="prod-badge">
+                                        <option value="">بدون شارة</option>
+                                        <option value="جديد">جديد (NEW)</option>
+                                        <option value="تخفيض">تخفيض (SALE)</option>
+                                        <option value="مميز">مميز (HOT)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>صورة المنتج (رفع صورة أو وضع رابط مباشر) *</label>
+                                <div class="image-input-options">
+                                    <input type="file" id="prod-image-file" accept="image/*">
+                                    <span>أو ضع رابط صورة:</span>
+                                    <input type="url" id="prod-image-url" placeholder="https://example.com/image.jpg">
+                                </div>
+                                <small class="gold-text">* عند حذف أي منتج سيتم تلقائياً حذف صورته المرفوعة لعدم استهلاك مساحة الستورج.</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label>وصف المنتج</label>
+                                <textarea id="prod-desc" rows="3" placeholder="تفاصيل الخامة، المقاسات، والمميزات"></textarea>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary-gold">حفظ المنتج <i class="fas fa-save"></i></button>
+                                <button type="button" class="btn-outline-gold" id="btn-cancel-product">إلغاء</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Products Table -->
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>الصورة</th>
+                                    <th>اسم المنتج</th>
+                                    <th>الفئة</th>
+                                    <th>السعر</th>
+                                    <th>الشارة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-products-table-body">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- TAB 3: CATEGORIES MANAGEMENT -->
+                <div id="tab-categories" class="admin-tab-content">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-tags gold-icon"></i> إدارة فئات أقسام المتجر</h2>
+                    </div>
+
+                    <div class="admin-card">
+                        <h3>إضافة فئة جديدة</h3>
+                        <form id="admin-category-form" class="form-inline">
+                            <input type="text" id="cat-name-input" required placeholder="اسم الفئة الجديدة (مثال: عطور، سويت شيرت...)">
+                            <input type="text" id="cat-key-input" required placeholder="المعرف بالإنجليزية (مثال: perfumes)">
+                            <button type="submit" class="btn-primary-gold">إضافة الفئة <i class="fas fa-plus"></i></button>
+                        </form>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>اسم الفئة</th>
+                                    <th>المعرف الإنجليزي</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-categories-table-body">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- TAB 4: ORDERS MANAGEMENT -->
+                <div id="tab-orders" class="admin-tab-content">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-shopping-cart gold-icon"></i> قائمة الطلبات والأوردرات</h2>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>رقم الطلب / التاريخ</th>
+                                    <th>العميل ورقم الموبايل</th>
+                                    <th>المحافظة والعنوان</th>
+                                    <th>المنتجات المطلوب</th>
+                                    <th>الإجمالي</th>
+                                    <th>الحالة</th>
+                                    <th>تغيير الحالة</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-orders-table-body">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- TAB 5: SHIPPING RATES PER GOVERNORATE -->
+                <div id="tab-shipping" class="admin-tab-content">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-truck gold-icon"></i> أسعار الشحن لكل المحافظات</h2>
+                    </div>
+                    <div class="admin-card">
+                        <h3>إضافة / تعديل سعر شحن محافظة</h3>
+                        <form id="admin-shipping-form" class="form-inline">
+                            <input type="text" id="ship-gov-name" required placeholder="اسم المحافظة (مثال: القاهرة، الإسكندرية...)">
+                            <input type="number" id="ship-gov-price" required placeholder="سعر الشحن (ج.م)">
+                            <button type="submit" class="btn-primary-gold">حفظ سعر المحافظة</button>
+                        </form>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>المحافظة</th>
+                                    <th>تكلفة الشحن (ج.م)</th>
+                                    <th>حذف</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-shipping-table-body">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- TAB 6: SITE SETTINGS CONTROL (WORDPRESS STYLE) -->
+                <div id="tab-settings" class="admin-tab-content">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-sliders-h gold-icon"></i> التحكم الكامل في إعدادات ونصوص الموقع</h2>
+                    </div>
+                    <div class="admin-card">
+                        <form id="admin-settings-form">
+                            <div class="form-group">
+                                <label>اسم المتجر</label>
+                                <input type="text" id="setting-site-name" value="ديب ستور">
+                            </div>
+                            <div class="form-group">
+                                <label>عنوان الهيرو الرئيسي</label>
+                                <input type="text" id="setting-hero-headline" value="ديب ستور - أناقة ورفاهية تتحدث عن نفسها">
+                            </div>
+                            <div class="form-group">
+                                <label>الوصف الفرعي للهيرو</label>
+                                <textarea id="setting-hero-subtext" rows="2">مجموعتنا الفاخرة لعام 2026 مصنوعة لأصحاب الذوق المتميز، اكتشف أحدث صيحات الموضة العالمية الآن.</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>رابط الفيسبوك</label>
+                                <input type="url" id="setting-fb-link" value="https://www.facebook.com/share/1BeVGnopec/">
+                            </div>
+                            <div class="form-group">
+                                <label>رابط الانستجرام</label>
+                                <input type="url" id="setting-ig-link" value="https://www.instagram.com/eldeeb_st0re?igsh=MTh3dDBheWJ1MjNneg==">
+                            </div>
+                            <div class="form-group">
+                                <label>رابط التيك توك</label>
+                                <input type="text" id="setting-tt-link" value="#">
+                            </div>
+                            <div class="form-group">
+                                <label>رابط سيرفر الشات بوت (Val.town / Vercel API Endpoint URL)</label>
+                                <input type="url" id="setting-chatbot-url" value="https://eldeebstore--e222cb10890211f196411607ee4eb77e.web.val.run/">
+                                <small class="gold-text">* أدخل رابط الـ Val أو السيرفر هنا وسيقوم المتجر بالاتصال به تلقائياً.</small>
+                            </div>
+                            <button type="submit" class="btn-primary-gold">حفظ جميع التغييرات والإعدادات <i class="fas fa-save"></i></button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- TAB 7: COMPLAINTS & INQUIRIES -->
+                <div id="tab-complaints" class="admin-tab-content">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-envelope-open-text gold-icon"></i> صندوق الشكاوى ورسائل الدعم</h2>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>التاريخ</th>
+                                    <th>الاسم</th>
+                                    <th>الهاتف / البريد</th>
+                                    <th>نص الشكوى / الرسالة</th>
+                                    <th>الإجراء</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-complaints-table-body">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- TAB 8: ERROR LOGS & VISITORS -->
+                <div id="tab-errors" class="admin-tab-content">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-exclamation-triangle gold-icon"></i> سجل أخطاء الموقع ومتابعة الزوار</h2>
+                    </div>
+                    <div class="admin-card">
+                        <h3>سجل الأخطاء الفنية البلاغات (System Logs)</h3>
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>التاريخ والتوقيت</th>
+                                        <th>نوع الخطأ</th>
+                                        <th>التفاصيل ومصدر الخطأ</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-errors-table-body">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- AI CHATBOT WIDGET -->
+    <div id="chatbot-widget" class="chatbot-widget">
+        <button id="chatbot-toggle-btn" class="chatbot-fab" title="الشات بوت الذكي"><i class="fas fa-robot"></i></button>
+        <div id="chatbot-box" class="chatbot-box hidden">
+            <div class="chatbot-header">
+                <div class="bot-info">
+                    <i class="fas fa-robot gold-icon"></i>
+                    <div>
+                        <h4>مساعد ديب ستور الذكي</h4>
+                        <small>مجاب بواسطة Gemini AI</small>
+                    </div>
+                </div>
+                <button id="close-chatbot-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="chatbot-messages" id="chatbot-messages-container">
+                <div class="bot-msg">أهلاً بك في ديب ستور! كيف يمكنني مساعدتك اليوم في اختيار ملابسك أو تتبع طلبك؟</div>
+            </div>
+            <form id="chatbot-form" class="chatbot-input-form">
+                <input type="text" id="chatbot-input" placeholder="اكتب استفسارك هنا..." required>
+                <button type="submit"><i class="fas fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col brand-col">
+                    <div class="footer-logo">
+                        <img src="logo/WhatsApp Image 2026-07-26 at 6.41.43 PM.jpeg" alt="Logo">
+                        <h2>ديب ستور</h2>
+                    </div>
+                    <p>علامة تجارية متخصصة في توفير أرقى وأحدث الملابس العصرية للرجال والنساء والأحذية بأسلوب فاخر وأسعار منافسة.</p>
+                    <div class="footer-socials">
+                        <a href="https://www.facebook.com/share/1BeVGnopec/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/eldeeb_st0re?igsh=MTh3dDBheWJ1MjNneg==" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>روابط السريعة</h4>
+                    <ul>
+                        <li><a href="#hero">الرئيسية</a></li>
+                        <li><a href="#products-section">جميع المنتجات</a></li>
+                        <li><a href="#categories-section">فئات المنتجات</a></li>
+                        <li><button class="footer-btn-link" id="footer-complaint-link">الشكاوى والمساعدة</button></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>خدمة العملاء</h4>
+                    <ul>
+                        <li><a href="#">الشحن والتوصيل</a></li>
+                        <li><a href="#">سياسة الاستبدال والاسترجاع</a></li>
+                        <li><a href="#">الدفع عند الاستلام</a></li>
+                        <li><a href="#">الأسئلة الشائعة</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom text-center">
+                <p>&copy; 2026 ديب ستور | Deep Store. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS Animation Library JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Custom Application JS -->
+    <script src="script.js"></script>
+</body>
+</html>

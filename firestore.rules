@@ -1,0 +1,51 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function to check if the user is the store admin
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email == 'storedeeb2020@gmail.com';
+    }
+
+    // Public read for Products, Categories, Shipping Rates, and Site Settings
+    // Admin write access for full management
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    
+    match /shipping_rates/{rateId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    
+    match /settings/{settingId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Public can create orders; Admin can read and manage all orders
+    match /orders/{orderId} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Public can submit complaints/contact forms; Admin can read and manage
+    match /complaints/{complaintId} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Site Error Logs & Analytics: Public can append logs; Admin has full access
+    match /logs/{logId} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}
